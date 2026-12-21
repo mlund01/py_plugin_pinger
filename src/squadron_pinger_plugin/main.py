@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
-from squadron_sdk import Squadron
+from squadron_plugin_sdk import Squadron
 
 app = Squadron()
 app.greeting = ""

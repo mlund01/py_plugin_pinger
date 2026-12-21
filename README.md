@@ -2,7 +2,7 @@
 
 Minimal Python [Squadron](https://github.com/mlund01/squadron) plugin —
 the Python sibling of [plugin_pinger](https://github.com/mlund01/plugin_pinger).
-Built with [squadron-sdk](https://pypi.org/project/squadron-sdk/) (source
+Built with [squadron-sdk](https://pypi.org/project/squadron-plugin-sdk/) (source
 at [squadron-sdk-py](https://github.com/mlund01/squadron-sdk-py)).
 
 Tools:
@@ -50,7 +50,7 @@ git tag v0.0.1
 git push origin v0.0.1
 ```
 
-The release workflow builds `py_plugin_pinger-<ver>-py3-none-any.whl`,
+The release workflow builds `squadron_pinger_plugin-<ver>-py3-none-any.whl`,
 generates `checksums.txt`, and attaches both to a new GitHub release.
 
 ## License

@@ -3,22 +3,22 @@ requires = ["hatchling>=1.21"]
 build-backend = "hatchling.build"
 
 [project]
-name = "py_plugin_pinger"
-version = "0.0.1"
+name = "squadron-pinger-plugin"
+version = "1.0.0"
 description = "Minimal Python squadron plugin (Python sibling of plugin_pinger)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "Max Lund" }]
 dependencies = [
-    "squadron-sdk>=0.1.1",
+    "squadron-plugin-sdk>=1.0.0,<2",
 ]
 
 [project.scripts]
-py_plugin_pinger = "py_plugin_pinger.main:main"
+squadron_pinger_plugin = "squadron_pinger_plugin.main:main"
 
 [tool.hatch.metadata]
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/py_plugin_pinger"]
+packages = ["src/squadron_pinger_plugin"]
