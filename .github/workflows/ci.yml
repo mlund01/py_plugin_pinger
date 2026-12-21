@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [v2-basis]
+  pull_request:
+    branches: [v2-basis]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the SDK from its reviewed commit
+        run: pip install 'squadron-plugin-sdk @ git+https://github.com/mlund01/squadron-sdk-py@5e8f89b25be666ecf20d1131577c0349a42b5716'
+      - run: pip install --no-deps -e .
+      - name: Check the plugin imports with the current SDK
+        run: python -c 'from squadron_pinger_plugin.main import app; from squadron_plugin_sdk import HANDSHAKE; assert HANDSHAKE.protocol_version == 2'
